@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CHURN — Mobile Flavour Worlds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --world-primary: #7c623d;
+      --world-secondary: #d4be98;
+      --world-cream: #fff9ee;
+      --world-accent: #f5e7c9;
+      --ink: #141210;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background: #141210;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: visible;
+      background: #141210;
+      color: #ffffff;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      touch-action: pan-y;
+    }
+
+    .mobile-app {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100dvh;
+      position: relative;
+      background: #141210;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      background: rgba(20, 18, 16, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 18px;
+      letter-spacing: -0.04em;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .order-btn {
+      border: none;
+      background: #fff;
+      color: #141210;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100dvh - 58px);
+      padding: 20px 18px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 50% 22%, var(--world-secondary), var(--world-primary) 76%);
+      transition: background 0.45s ease;
+      overflow: hidden;
+    }
+
+    .swirl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.45;
+      z-index: 1;
+    }
+
+    .ghost-word {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Anton', sans-serif;
+      font-size: 116px;
+      line-height: 0.82;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+    }
+
+    .kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-size: 44px;
+      line-height: 0.96;
+      margin-top: 6px;
+      color: #fff;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 340px;
+      margin: 8px auto 0;
+    }
+
+    .price-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .product-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 12px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .product-frame {
+      width: 244px;
+      height: 320px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 28px 46px rgba(0, 0, 0, 0.52);
+      animation: floatShake 4.6s ease-in-out infinite;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-img.light-bg {
+      mix-blend-mode: multiply;
+      background: #fff;
+    }
+
+    @keyframes floatShake {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+
+    .drag-hint {
+      margin-top: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .stage-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .stage-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      background: rgba(0, 0, 0, 0.28);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .swipe-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swipe-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.22s ease, background 0.22s ease;
+    }
+
+    .swipe-dot.active {
+      width: 22px;
+      background: #fff;
+    }
+
+    .world-dock {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .world-chip {
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(0, 0, 0, 0.3);
+      color: #fff;
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .world-chip.active {
+      background: #fff;
+      color: #141210;
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .world-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .drip {
+      display: block;
+      width: 100%;
+      height: 48px;
+      background: #f5f2eb;
+      margin-top: -1px;
+    }
+
+    .counter {
+      background: #f5f2eb;
+      color: #141210;
+      padding: 26px 18px 36px;
+    }
+
+    .section-head {
+      font-family: 'Anton', sans-serif;
+      font-size: 56px;
+      line-height: 0.86;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      border: 1.5px solid #141210;
+      background: transparent;
+      color: #141210;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #141210;
+      color: #fff;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      border-radius: 22px;
+      padding: 14px 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(20, 18, 16, 0.16);
+    }
+
+    .card-mini-img {
+      width: 74px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 16px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .card-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.88;
+    }
+
+    .card-title {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 3px;
+    }
+
+    .card-price {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .ingredients {
+      background: #141210;
+      color: #fff;
+      padding: 36px 18px;
+    }
+
+    .ingredients-head {
+      font-family: 'Anton', sans-serif;
+      font-size: 52px;
+      line-height: 0.88;
+      margin-bottom: 18px;
+    }
+
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ing-card {
+      border-radius: 18px;
+      min-height: 158px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .ing-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ing-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(to top, rgba(10, 9, 8, 0.92), rgba(10, 9, 8, 0.12));
+    }
+
+    .ing-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 18px;
+    }
+
+    .ing-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+    }
+
+    .footer {
+      background: #f5f2eb;
+      color: #141210;
+      padding: 34px 18px calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .quote {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .wordmark {
+      font-family: 'Anton', sans-serif;
+      font-size: 98px;
+      line-height: 0.82;
+      text-align: center;
+      color: #141210;
+    }
+
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .sheet {
+      width: 100%;
+      background: #1c1917;
+      color: #fff;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 14px;
+    }
+
+    .opt-btn {
+      flex: 1;
+      min-width: 84px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-btn.active {
+      background: #fff;
+      color: #141210;
+      border-color: #fff;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+      color: #141210;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background: #fff;
+      color: #141210;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-app" id="app">
+    <header class="topbar">
+      <div class="brand">CHURN<span id="brandDot">*</span></div>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="openBuilderBtn" type="button">Builder</button>
+        <button class="order-btn" id="bagBtn" type="button">Bag (0)</button>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <canvas class="swirl-canvas" id="swirlCanvas"></canvas>
+      <div class="ghost-word" id="ghostWord">BERRY</div>
+
+      <div class="hero-top">
+        <div class="kicker">6 FLAVOUR WORLDS · CHILLED POUR</div>
+        <h1 class="hero-title" id="heroTitle">Cherry Velvet</h1>
+        <p class="hero-sub" id="heroSub">Crushed berry syrup, whipped cream &amp; dramatic studio splash.</p>
+        <div class="price-pill" id="heroPrice">$7.25 · 12oz · Whole Milk</div>
+      </div>
+
+      <div class="product-stage" id="productStage">
+        <div id="productMount"></div>
+        <div class="stage-nav" aria-label="Switch product">
+          <button class="stage-arrow" id="prevWorldBtn" type="button" aria-label="Previous flavor">‹</button>
+          <div class="swipe-dots" id="swipeDots"></div>
+          <button class="stage-arrow" id="nextWorldBtn" type="button" aria-label="Next flavor">›</button>
+        </div>
+        <div class="drag-hint">Swipe left/right for next shake · Drag to tilt</div>
+      </div>
+
+      <div class="world-dock" id="worldDock"></div>
+    </section>
+
+    <svg class="drip" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        id="dripPath"
+        d="M0,0 L1200,0 L1200,26 C1130,26 1110,64 1050,64 C990,64 975,20 910,20 C845,20 825,74 755,74 C685,74 660,18 595,18 C530,18 510,68 440,68 C370,68 355,22 285,22 C215,22 195,72 130,72 C65,72 45,28 0,28 Z"
+        fill="#8f1d38"
+      />
+    </svg>
+
+    <section class="counter" id="counter">
+      <h2 class="section-head">ON THE<br/>COUNTER</h2>
+      <div class="filters" id="filters"></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="ingredients" id="ingredients">
+      <h2 class="ingredients-head">NOTHING THIN<br/>GOES IN.</h2>
+      <div class="ing-grid" id="ingGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <p class="quote">“Thick enough to stand a straw in, and worth the long way to the bottom.”</p>
+      <div class="wordmark">CHURN</div>
+    </footer>
+  </div>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-label="Shake Builder">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong id="sheetTitle" style="font-size:18px;">Cherry Velvet</strong>
+        <button class="pill-btn" id="closeSheetBtn" type="button">Done</button>
+      </div>
+
+      <div style="margin-top:12px; font-size:11px; opacity:0.75; font-weight:700;">SIZE</div>
+      <div class="sheet-row" id="sizeRow"></div>
+
+      <div style="font-size:11px; opacity:0.75; font-weight:700;">BASE</div>
+      <div class="sheet-row" id="baseRow"></div>
+
+      <button class="confirm-btn" id="addToBagBtn" type="button">Add to Bag</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WORLDS = [
+      {
+        id: 'cherry-velvet',
+        name: 'Cherry Velvet',
+        short: 'Berry',
+        tag: 'Fruit',
+        price: 7.25,
+        img: './cherry-velvet.jpg',
+        lightBg: false,
+        primary: '#8f1d38',
+        secondary: '#fb7185',
+        cream: '#ffe4e6',
+        accent: '#fda4af',
+        subtitle: 'Crushed berry syrup, whipped cream & dramatic studio splash.'
+      },
+      {
+        id: 'pistachio-silk',
+        name: 'Pistachio Silk',
+        short: 'Pistachio',
+        tag: 'Nut',
+        price: 7.45,
+        img: './pistachio-silk.jpg',
+        lightBg: true,
+        primary: '#3f5e24',
+        secondary: '#8cb357',
+        cream: '#f1f8e5',
+        accent: '#c3e08a',
+        subtitle: 'Roasted pistachio cream, thick drips & crisp splash.'
+      },
+      {
+        id: 'banoffee-hour',
+        name: 'Banoffee Hour',
+        short: 'Caramel',
+        tag: 'Dairy',
+        price: 7.60,
+        img: './banoffee-hour.jpg',
+        lightBg: false,
+        primary: '#78350f',
+        secondary: '#d97706',
+        cream: '#ffedd5',
+        accent: '#fdba74',
+        subtitle: 'Amber toffee ribbons, toffee chunks & golden pour.'
+      },
+      {
+        id: 'cotton-cloud',
+        name: 'Cotton Cloud',
+        short: 'Vanilla',
+        tag: 'Dairy',
+        price: 6.95,
+        img: './cotton-cloud.jpg',
+        lightBg: true,
+        primary: '#7c623d',
+        secondary: '#d4be98',
+        cream: '#fff9ee',
+        accent: '#f5e7c9',
+        subtitle: 'Specked Madagascar vanilla bean & airy cream splash.'
+      },
+      {
+        id: 'ube-moon',
+        name: 'Ube Moon',
+        short: 'Ube',
+        tag: 'Fruit',
+        price: 7.35,
+        img: './ube-moon.jpg',
+        lightBg: false,
+        primary: '#4c1d95',
+        secondary: '#a855f7',
+        cream: '#f3e8ff',
+        accent: '#d8b4fe',
+        subtitle: 'Velvet purple ube swirl, cookie crunch & neon rim.'
+      },
+      {
+        id: 'blackout-malt',
+        name: 'Blackout Malt',
+        short: 'Cocoa',
+        tag: 'Cocoa',
+        price: 7.50,
+        img: './blackout-malt.jpg',
+        lightBg: false,
+        primary: '#2c1810',
+        secondary: '#7c4a2d',
+        cream: '#f5e6dc',
+        accent: '#b07d56',
+        subtitle: 'Dark Dutch cocoa fudge, slow drips & rich cacao shards.'
+      }
+    ];
+
+    const SIZES = [
+      { label: '12oz', delta: 0 },
+      { label: '16oz', delta: 1.0 },
+      { label: '20oz', delta: 1.75 }
+    ];
+
+    const BASES = ['Whole Milk', 'Oat', 'Coconut'];
+    const FILTERS = ['All', 'Fruit', 'Nut', 'Dairy', 'Cocoa'];
+
+    const INGREDIENTS = [
+      { name: 'DARK CHERRIES', note: 'Glossy orchard harvest.', img: './ing-cherries.jpg' },
+      { name: 'ROASTED PISTACHIOS', note: 'Flaky sea-salt finish.', img: './ing-pistachios.jpg' },
+      { name: 'CARAMEL BANANAS', note: 'Slow-glazed slices.', img: './ing-bananas.jpg' },
+      { name: 'COTTON CLOUD', note: 'Spun sugar wisps.', img: './ing-cotton-candy.jpg' }
+    ];
+
+    const state = {
+      worldIdx: 0,
+      sizeIdx: 0,
+      base: 'Whole Milk',
+      filter: 'All',
+      bag: 0,
+      tiltX: 0,
+      tiltY: 0,
+      swipeX: 0
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function totalPrice() {
+      return (WORLDS[state.worldIdx].price + SIZES[state.sizeIdx].delta).toFixed(2);
+    }
+
+    function render() {
+      const w = WORLDS[state.worldIdx];
+      const sz = SIZES[state.sizeIdx];
+      const price = totalPrice();
+
+      document.documentElement.style.setProperty('--world-primary', w.primary);
+      document.documentElement.style.setProperty('--world-secondary', w.secondary);
+      document.documentElement.style.setProperty('--world-cream', w.cream);
+      document.documentElement.style.setProperty('--world-accent', w.accent);
+
+      document.getElementById('brandDot').style.color = w.accent;
+      document.getElementById('bagBtn').textContent = `Bag (${state.bag})`;
+      document.getElementById('ghostWord').textContent = w.short.toUpperCase();
+      document.getElementById('heroTitle').textContent = w.name;
+      document.getElementById('heroSub').textContent = w.subtitle;
+      document.getElementById('heroPrice').textContent = `$${price} · ${sz.label} · ${state.base}`;
+      document.getElementById('dripPath').setAttribute('fill', w.primary);
+
+      const mount = document.getElementById('productMount');
+      mount.innerHTML = `
+        <div class="product-frame">
+          <img
+            class="product-img ${w.lightBg ? 'light-bg' : ''}"
+            src="${w.img}"
+            alt="${w.name}"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      `;
+
+      const frame = mount.querySelector('.product-frame');
+      if (frame) {
+        frame.style.transition = dragging ? 'none' : 'transform 0.36s cubic-bezier(0.22, 1.25, 0.36, 1)';
+        frame.style.transform = `translate3d(${state.swipeX}px, 0, 0) rotate(${state.swipeX * 0.08}deg) perspective(700px) rotateX(${state.tiltX}deg) rotateY(${state.tiltY}deg)`;
+      }
+
+      const dotsEl = document.getElementById('swipeDots');
+      dotsEl.innerHTML = WORLDS.map((_, idx) => `
+        <button class="swipe-dot ${idx === state.worldIdx ? 'active' : ''}" type="button" data-dot="${idx}" aria-label="Flavor ${idx + 1}"></button>
+      `).join('');
+      dotsEl.querySelectorAll('[data-dot]').forEach(dot => {
+        dot.addEventListener('click', () => switchWorld(Number(dot.dataset.dot), 0));
+      });
+
+      const dock = document.getElementById('worldDock');
+      dock.innerHTML = WORLDS.map((item, idx) => `
+        <button class="world-chip ${idx === state.worldIdx ? 'active' : ''}" type="button" data-world="${idx}">
+          <span class="world-dot" style="background:${item.secondary}"></span>
+          <span>${item.short}</span>
+        </button>
+      `).join('');
+      dock.querySelectorAll('[data-world]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.worldIdx = Number(btn.dataset.world);
+          state.tiltX = 0;
+          state.tiltY = 0;
+          render();
+        });
+      });
+
+      const filtersEl = document.getElementById('filters');
+      filtersEl.innerHTML = FILTERS.map(f => `
+        <button class="filter-btn ${f === state.filter ? 'active' : ''}" type="button" data-filter="${f}">${f}</button>
+      `).join('');
+      filtersEl.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      const list = WORLDS.filter(item => state.filter === 'All' || item.tag === state.filter);
+      const cardsEl = document.getElementById('cards');
+      cardsEl.innerHTML = list.map(item => {
+        const idx = WORLDS.findIndex(x => x.id === item.id);
+        return `
+          <article class="card" style="background:linear-gradient(145deg,${item.secondary},${item.primary});" data-pick="${idx}">
+            <div>
+              <div class="card-tag">${item.tag}</div>
+              <div class="card-title">${item.name}</div>
+              <div class="card-sub">${item.subtitle}</div>
+              <div class="card-price">$${item.price.toFixed(2)}</div>
+            </div>
+            <img class="card-mini-img" src="${item.img}" alt="${item.name}" loading="lazy" />
+          </article>
+        `;
+      }).join('');
+      cardsEl.querySelectorAll('[data-pick]').forEach(card => {
+        card.addEventListener('click', () => {
+          state.worldIdx = Number(card.dataset.pick);
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      document.getElementById('sheetTitle').textContent = w.name;
+      document.getElementById('addToBagBtn').textContent = `Add ${w.name} · $${price}`;
+
+      const sizeRow = document.getElementById('sizeRow');
+      sizeRow.innerHTML = SIZES.map((s, i) => `
+        <button class="opt-btn ${i === state.sizeIdx ? 'active' : ''}" type="button" data-sz="${i}">${s.label}</button>
+      `).join('');
+      sizeRow.querySelectorAll('[data-sz]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.sizeIdx = Number(b.dataset.sz);
+          render();
+        });
+      });
+
+      const baseRow = document.getElementById('baseRow');
+      baseRow.innerHTML = BASES.map(b => `
+        <button class="opt-btn ${b === state.base ? 'active' : ''}" type="button" data-base="${b}">${b}</button>
+      `).join('');
+      baseRow.querySelectorAll('[data-base]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.base = b.dataset.base;
+          render();
+        });
+      });
+    }
+
+    function renderIngredients() {
+      document.getElementById('ingGrid').innerHTML = INGREDIENTS.map(ing => `
+        <div class="ing-card">
+          <img class="ing-img" src="${ing.img}" alt="${ing.name}" loading="lazy" />
+          <div class="ing-overlay">
+            <div class="ing-name">${ing.name}</div>
+            <div class="ing-note">${ing.note}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const canvas = document.getElementById('swirlCanvas');
+    const ctx = canvas.getContext('2d');
+    let pointerX = 0.5;
+    let pointerY = 0.45;
+    let phase = 0;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawSwirl() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * pointerX;
+      const cy = h * pointerY;
+      const active = WORLDS[state.worldIdx];
+
+      for (let i = 0; i < 4; i++) {
+        const radius = 58 + i * 48;
+        ctx.beginPath();
+        ctx.strokeStyle = i % 2 === 0 ? active.cream : active.accent;
+        ctx.globalAlpha = 0.22 - i * 0.04;
+        ctx.lineWidth = 3.5;
+        ctx.arc(cx, cy, radius, phase * (i % 2 === 0 ? 1 : -1) + i, phase * (i % 2 === 0 ? 1 : -1) + i + Math.PI * 1.35);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      phase += 0.018;
+      requestAnimationFrame(drawSwirl);
+    }
+
+    const stage = document.getElementById('productStage');
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let lockedAxis = null;
+
+    function switchWorld(nextIdx, dir = 1) {
+      const total = WORLDS.length;
+      state.worldIdx = ((nextIdx % total) + total) % total;
+      state.tiltX = 0;
+      state.tiltY = 0;
+      state.swipeX = dir * 48;
+      render();
+      requestAnimationFrame(() => {
+        const frame = document.querySelector('.product-frame');
+        if (frame) {
+          frame.style.transition = 'transform 0.42s cubic-bezier(0.22, 1.32, 0.36, 1)';
+          frame.style.transform = 'translate3d(0px, 0, 0) rotate(0deg) perspective(700px) rotateX(0deg) rotateY(0deg)';
+        }
+      });
+      state.swipeX = 0;
+      showToast(WORLDS[state.worldIdx].name);
+    }
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true;
+      lockedAxis = null;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        pointerX = Math.max(0.15, Math.min(0.85, (e.clientX - rect.left) / rect.width));
+        pointerY = Math.max(0.15, Math.min(0.85, (e.clientY - rect.top) / rect.height));
+      }
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (!lockedAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      }
+      if (lockedAxis === 'y') return;
+
+      state.swipeX = Math.max(-110, Math.min(110, dx * 0.72));
+      state.tiltY = Math.max(-22, Math.min(22, dx * 0.25));
+      state.tiltX = Math.max(-18, Math.min(18, -dy * 0.22));
+      const frame = document.querySelector('.product-frame');
+      if (frame) {
+        frame.style.transition = 'none';
+        frame.style.transform = `translate3d(${state.swipeX}px, 0, 0) rotate(${state.swipeX * 0.08}deg) perspective(700px) rotateX(${state.tiltX}deg) rotateY(${state.tiltY}deg)`;
+      }
+    });
+
+    function finishSwipe(e) {
+      if (!dragging) return;
+      dragging = false;
+      const dx = e ? e.clientX - startX : state.swipeX;
+      if (lockedAxis === 'x' && Math.abs(dx) > 48) {
+        switchWorld(state.worldIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      } else {
+        state.swipeX = 0;
+        state.tiltX = 0;
+        state.tiltY = 0;
+        render();
+      }
+      lockedAxis = null;
+    }
+
+    window.addEventListener('pointerup', finishSwipe);
+    window.addEventListener('pointercancel', finishSwipe);
+
+    document.getElementById('prevWorldBtn').addEventListener('click', () => switchWorld(state.worldIdx - 1, -1));
+    document.getElementById('nextWorldBtn').addEventListener('click', () => switchWorld(state.worldIdx + 1, 1));
+
+    const backdrop = document.getElementById('sheetBackdrop');
+    document.getElementById('openBuilderBtn').addEventListener('click', () => backdrop.classList.add('open'));
+    document.getElementById('closeSheetBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+
+    document.getElementById('addToBagBtn').addEventListener('click', () => {
+      state.bag += 1;
+      backdrop.classList.remove('open');
+      render();
+      showToast(`Added ${WORLDS[state.worldIdx].name} ($${totalPrice()})`);
+    });
+
+    document.getElementById('bagBtn').addEventListener('click', () => {
+      showToast(state.bag ? `${state.bag} shake(s) in bag` : 'Tap Builder to add a shake');
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    renderIngredients();
+    render();
+    drawSwirl();
+  </script>
+</body>
+</html>
